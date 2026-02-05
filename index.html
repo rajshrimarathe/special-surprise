@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special For You</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div id="container">
+        <div id="screen-1" class="screen active">
+            <div class="sunflower-icon">🌻</div>
+            <h2 class="glow-text">Hello My Sunshine</h2>
+            <p class="sub-text">Something special is coming...</p>
+            <div class="loader"><span></span><span></span><span></span></div>
+            <button class="main-btn" onclick="nextScreen(2)">Tap to Begin</button>
+        </div>
+
+        <div id="screen-2" class="screen">
+            <div class="heart-pulse">💜</div>
+            <h2>Will You be My valentine?</h2>
+            <!-- <p>I promise it's worth it...</p> -->
+            <div class="btn-group">
+                <button class="yes-btn" onclick="nextScreen(3)">Yes ✨</button>
+                <button class="no-btn" onmouseover="moveButton(this)">No 🤨</button>
+            </div>
+        </div>
+
+        <div id="screen-3" class="screen">
+            <h2 class="title-reveal">I have something special to tell you...</h2>
+            <div class="balloon-scene">
+                <div class="balloon-wrap b1"><div class="heart-shape"><span>I</span></div><div class="string"></div></div>
+                <div class="balloon-wrap b2"><div class="heart-shape"><span>Love</span></div><div class="string"></div></div>
+                <div class="balloon-wrap b3"><div class="heart-shape"><span>You</span></div><div class="string"></div></div>
+                <div class="balloon-wrap b4"><div class="heart-shape"><span>Akash</span></div><div class="string"></div></div>
+            </div>
+           <button class="main-btn glow-btn reveal-btn" onclick="nextScreen(4)">See the Message</button>
+        </div>
+
+        <div id="screen-4" class="screen">
+            <div class="glass-card">
+                <div class="envelope-wrapper"><div class="heart-icon">🤍</div></div>
+                <div class="letter-content">
+                    <p class="message-body">
+                        I never thought someone who was always around would one day feel so close to my heart. We didn’t plan this, and we didn’t expect it—yet it feels like something meant to happen, guided quietly by God.
+
+With you, everything feels calm and real. You inspire me, make me want to grow, and bring a warmth into my life that I didn’t even know I was missing. If this connection found us so naturally, I believe it’s meant to last.
+                    </p>
+                    <h3 class="final-question">So with faith in destiny and honesty in my heart, will you choose to walk this journey with me, always?</h3>
+                    <div class="btn-group">
+                        <button class="final-btn yes-forever" onclick="celebrate()">Yes, Forever! ❤️</button>
+                        <button class="no-btn" onmouseover="moveButton(this)">No 🤨</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-5" class="screen">
+    <div class="final-container">
+        <div class="celestial-box">
+            <div class="star-glow"></div>
+            <div class="main-emoji">🎀💗</div>
+        </div>
+        
+        <div class="romantic-reveal">
+            <h1 class="glow-text romantic-title">Our Story Starts Now</h1>
+            <div class="divider"></div>
+            
+            <div class="vows-text">
+                <p>I didn't just fall in love with you...</p>
+                <p class="highlight">I found a home in you.</p>
+                <p>In a world of billions, it was always <strong>Rajshri & Akash</strong>.</p>
+            </div>
+
+            <div class="promise-badge">
+                <span class="lock-icon">🔒</span>
+                <span class="badge-text">Promise Kept: Forever</span>
+            </div>
+        </div>
+
+        <p>You’re my favorite chapter.</p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

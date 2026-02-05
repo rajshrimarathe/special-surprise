@@ -1,0 +1,299 @@
+:root {
+    --primary-pink: #ff2e7e;
+    --deep-purple: #1a0221;
+    --gold: #ffcc00;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle, #2e0841 0%, #1a0221 100%);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Background Hearts */
+.bg-hearts {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 46, 126, 0.3);
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.screen.active {
+    display: flex;
+    animation: zoomIn 0.5s ease-out;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* UI Elements */
+.sunflower-icon { font-size: 80px; filter: drop-shadow(0 0 15px var(--gold)); }
+.glow-text { font-size: 2.2rem; text-shadow: 0 0 10px var(--gold); }
+.heart-pulse { font-size: 80px; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 20px var(--primary-pink)); }
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 350px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+button {
+    cursor: pointer; border: none; border-radius: 50px;
+    padding: 15px 30px; font-weight: bold; transition: 0.3s;
+}
+
+.main-btn, .yes-btn, .final-btn {
+    background: linear-gradient(45deg, var(--primary-pink), #ff6b6b);
+    color: white; margin-top: 20px;
+}
+
+.no-btn { background: #444; color: #ccc; }
+
+/* Screen 3 Balloon Scene */
+.balloon-scene {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 25px;
+    height: 320px;
+    margin: 40px 0;
+}
+
+.balloon-wrap {
+    opacity: 0;
+    transform: translateY(150px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* The Heart Shape */
+.heart-shape {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #ff2e7e 0%, #ff0055 100%);
+    position: relative;
+    transform: rotate(-45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: -5px 15px 25px rgba(255, 0, 85, 0.3);
+}
+
+.heart-shape::before,
+.heart-shape::after {
+    content: "";
+    width: 65px;
+    height: 65px;
+    background: inherit;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-shape::before { top: -32px; left: 0; }
+.heart-shape::after { top: 0; right: -32px; }
+
+.heart-shape span {
+    transform: rotate(45deg);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.string {
+    width: 2px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.3);
+    margin-top: 30px;
+}
+
+/* --- ANIMATIONS --- */
+
+/* 1. Slow Bouncy Entrance + 2. Continuous Floating Sway */
+/* We apply two animations: 'popUpBouncy' for entrance and 'gentleSway' for the loop */
+
+.screen.active .b1 { 
+    animation: popUpBouncy 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1.5s, 
+               gentleSway 5s ease-in-out infinite 3.5s; 
+}
+.screen.active .b2 { 
+    animation: popUpBouncy 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 4.5s, 
+               gentleSway 5s ease-in-out infinite 4.5s; 
+}
+.screen.active .b3 { 
+    animation: popUpBouncy 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 7.5s, 
+               gentleSway 5s ease-in-out infinite 5.5s; 
+}
+.screen.active .b4 { 
+    animation: popUpBouncy 3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 10.5s, 
+               gentleSway 5s ease-in-out infinite 6.5s; 
+}
+
+/* Entrance: Slow rise with a bounce at the end */
+@keyframes popUpBouncy {
+    0% { opacity: 0; transform: translateY(150px) scale(0.6); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Loop: Continuous gentle bobbing and swaying */
+@keyframes gentleSway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(2deg); }
+    50% { transform: translateY(0px) rotate(-2deg); }
+    75% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* Initial state: Hidden and moved down slightly */
+.reveal-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none; /* Prevents clicking while invisible */
+}
+
+/* Animation when the screen is active */
+.screen.active .reveal-btn {
+    animation: fadeInBtn 1s ease-out forwards 10s;
+}
+
+@keyframes fadeInBtn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto; /* Re-enables clicking */
+    }
+}
+
+/* Optional: Add a little extra glow to make it stand out when it appears */
+.glow-btn {
+    box-shadow: 0 0 20px rgba(255, 46, 126, 0.6);
+}
+
+/* Celestial Container */
+.final-container {
+    padding: 20px;
+    max-width: 450px;
+}
+
+.celestial-box {
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.star-glow {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: var(--gold);
+    filter: blur(40px);
+    opacity: 0.6;
+    animation: pulseGlow 3s infinite;
+}
+
+.main-emoji {
+    font-size: 80px;
+    z-index: 2;
+    animation: floatUpDown 4s ease-in-out infinite;
+}
+
+/* Typography */
+.romantic-title {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    background: linear-gradient(to bottom, #fff 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.vows-text {
+    margin: 20px 0;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #f0f0f0;
+}
+
+.highlight {
+    color: var(--primary-pink);
+    font-weight: bold;
+    font-size: 1.4rem;
+    display: block;
+    margin: 10px 0;
+}
+
+/* Promise Badge */
+.promise-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    margin-top: 20px;
+}
+
+.lock-icon { margin-right: 10px; }
+.badge-text { font-size: 0.9rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+
+.mini-footer {
+    margin-top: 40px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.5;
+}
+
+/* New Animations */
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.5); opacity: 0.7; }
+}
+
+@keyframes floatUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
